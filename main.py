@@ -162,6 +162,11 @@ def main():
     rw = d.textlength(rt, font=rf)
     d.text((984 - rw, 986), rt, font=rf, fill=PALE)
 
+    # Safety check: never write a mis-sized front page.
+    if img.size != (W, H):
+        raise SystemExit("refusing to save %r image, expected %dx%d"
+                         % (img.size, W, H))
+
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.png")
